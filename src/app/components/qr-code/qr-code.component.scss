@@ -1,0 +1,44 @@
+.qr-code-container {
+  margin-top: 4rem;
+  padding: 2rem;
+  background: #f9f9f9;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.qr-code-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin: 0 0 0.5rem 0;
+}
+
+.qr-code-subtitle {
+  font-size: 1rem;
+  color: #666;
+  margin: 0 0 1.5rem 0;
+}
+
+.qr-code-image-wrapper {
+  display: inline-block;
+  padding: 1rem;
+  background: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.qr-code-image {
+  display: block;
+  width: 200px;
+  height: 200px;
+}
+
+.qr-code-loading,
+.qr-code-error {
+  padding: 2rem;
+  color: #666;
+}
+
+.qr-code-error {
+  color: #dc3545;
+}

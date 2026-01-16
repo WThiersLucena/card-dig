@@ -1,0 +1,30 @@
+<div class="home-container">
+  <div class="home-header">
+    <h1 class="home-title">Cardápio Digital</h1>
+    <p class="home-subtitle">Escolha o cardápio que deseja visualizar</p>
+  </div>
+
+  <div class="cardapios-grid">
+    @for (cardapio of cardapios; track cardapio.id) {
+    <div
+      class="cardapio-card"
+      [style.--cor-primaria]="cardapio.corPrimaria"
+      [style.--cor-destaque]="cardapio.corDestaque"
+    >
+      <a [routerLink]="cardapio.rota" class="cardapio-link">
+        <div class="cardapio-image-wrapper">
+          <img
+            [src]="cardapio.imagem"
+            [alt]="cardapio.nome"
+            class="cardapio-image"
+          />
+        </div>
+        <div class="cardapio-content">
+          <h2 class="cardapio-name">{{ cardapio.nome }}</h2>
+          <span class="cardapio-cta">Ver cardápio completo →</span>
+        </div>
+      </a>
+    </div>
+    }
+  </div>
+</div>

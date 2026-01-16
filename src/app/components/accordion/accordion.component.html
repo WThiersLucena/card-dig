@@ -1,0 +1,20 @@
+<div class="accordion">
+  <button 
+    class="accordion-header" 
+    (click)="toggle()"
+    [attr.aria-expanded]="aberto"
+    type="button">
+    <span class="accordion-title">{{ titulo }}</span>
+    <span class="accordion-icon" [class.open]="aberto">▼</span>
+  </button>
+  
+  <div class="accordion-content" [class.open]="aberto">
+    <div class="accordion-body">
+      <ul class="ingredientes-list">
+        @for (item of conteudo; track $index) {
+          <li>{{ item }}</li>
+        }
+      </ul>
+    </div>
+  </div>
+</div>

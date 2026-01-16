@@ -1,0 +1,55 @@
+<div class="cardapio-page pizzaria-page">
+  <div class="cardapio-header">
+    <div class="header-logo-wrapper">
+      <img src="assets/pizzaria/logo-pizza.jpeg" alt="Logo Pizzaria" class="header-logo" />
+      <h1 class="cardapio-title">Pizzaria</h1>
+    </div>
+    <p class="cardapio-subtitle">Pizzas tradicionais com ingredientes frescos e selecionados</p>
+  </div>
+
+  <div class="cardapio-folha">
+    <div class="cardapio-items">
+      @for (item of itens; track item.id) {
+        <div class="cardapio-item">
+          <div class="item-conteudo">
+            <div class="item-foto-wrapper">
+              @if (item.imagem) {
+                <img 
+                  [src]="item.imagem" 
+                  [alt]="item.nome" 
+                  class="item-foto" 
+                  [class.foto-expandida]="isFotoExpandida(item.id)"
+                  (click)="toggleFoto(item.id)" />
+              }
+              <button 
+                class="item-detalhes-btn" 
+                (click)="toggleDetalhes(item.id)"
+                type="button">
+                <span class="detalhes-texto">+Detalhes</span>
+                <span class="detalhes-icon" [class.expandido]="isDetalhesAberto(item.id)">▼</span>
+              </button>
+            </div>
+            <div class="item-info">
+              <div class="item-header">
+                <h3 class="item-nome">{{ item.nome }}</h3>
+                @if (item.preco) {
+                  <span class="item-preco">R$ {{ item.preco.toFixed(2).replace('.', ',') }}</span>
+                }
+              </div>
+              <p class="item-descricao">{{ item.descricao }}</p>
+            </div>
+          </div>
+          
+          <div class="item-detalhes" [class.visivel]="isDetalhesAberto(item.id)">
+            <app-accordion 
+              [titulo]="'Ingredientes'" 
+              [conteudo]="item.ingredientes">
+            </app-accordion>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+
+  <app-qr-code [url]="'/pizzaria'"></app-qr-code>
+</div>

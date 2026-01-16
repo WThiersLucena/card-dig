@@ -1,0 +1,107 @@
+.home-container {
+  padding: 6rem 1.5rem 3rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  min-height: 100vh;
+}
+
+.home-header {
+  text-align: center;
+  margin-bottom: 3rem;
+
+  .home-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin-bottom: 0.5rem;
+
+    @media (max-width: 768px) {
+      font-size: 2rem;
+    }
+  }
+
+  .home-subtitle {
+    font-size: 1.125rem;
+    color: #666;
+    margin: 0;
+  }
+}
+
+.cardapios-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+
+  @media (min-width: 768px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @media (min-width: 1024px) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.cardapio-card {
+  background: #ffffff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+  cursor: pointer;
+
+  &:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+
+    .cardapio-cta {
+      color: var(--cor-destaque);
+    }
+  }
+}
+
+.cardapio-link {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+
+.cardapio-image-wrapper {
+  position: relative;
+  width: 100%;
+  height: 250px;
+  overflow: hidden;
+
+  @media (max-width: 768px) {
+    height: 200px;
+  }
+}
+
+.cardapio-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.cardapio-card:hover .cardapio-image {
+  transform: scale(1.1);
+}
+
+
+.cardapio-content {
+  padding: 1.5rem;
+  text-align: center;
+}
+
+.cardapio-name {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin: 0 0 0.5rem 0;
+}
+
+.cardapio-cta {
+  color: var(--cor-primaria);
+  font-weight: 500;
+  transition: color 0.3s ease;
+}

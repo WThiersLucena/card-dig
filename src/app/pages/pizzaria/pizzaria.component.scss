@@ -1,0 +1,291 @@
+// Paleta de cores: Pizzaria
+// Vermelho tomate, Verde oliva, Branco, Marrom claro
+
+.pizzaria-page {
+  --cor-primaria: #dc143c; // Vermelho tomate
+  --cor-secundaria: #6b8e23; // Verde oliva
+  --cor-destaque: #f5f5dc; // Off-white
+  --cor-texto: #2c2c2c;
+  --cor-fundo: #ffffff; // Branco
+}
+
+.cardapio-page {
+  padding: 6rem 1.5rem 3rem;
+  max-width: 900px;
+  margin: 0 auto;
+  min-height: 100vh;
+  background-color: var(--cor-fundo);
+  background-image: url("/assets/pizzaria/pizza-2.jpeg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  position: relative;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(255, 255, 255, 0.5);
+    z-index: 0;
+  }
+
+  > * {
+    position: relative;
+    z-index: 1;
+  }
+}
+
+.cardapio-header {
+  text-align: center;
+  margin-bottom: 2rem;
+  padding: 2rem 0;
+}
+
+.header-logo-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+
+  @media (max-width: 768px) {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+}
+
+.header-logo {
+  max-width: 120px;
+  max-height: 120px;
+  object-fit: contain;
+
+  @media (max-width: 768px) {
+    max-width: 80px;
+    max-height: 80px;
+  }
+}
+
+.cardapio-title {
+  font-size: 3rem;
+  font-weight: 700;
+  color: var(--cor-primaria);
+  margin: 0;
+
+  @media (max-width: 768px) {
+    font-size: 2rem;
+  }
+}
+
+.cardapio-subtitle {
+  font-size: 1.125rem;
+  color: var(--cor-texto);
+  margin: 0;
+}
+
+// Estilo de folha de cardápio
+.cardapio-folha {
+  background: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  padding: 2rem;
+  margin-bottom: 2rem;
+
+  @media (max-width: 768px) {
+    padding: 1.5rem;
+    border-radius: 0;
+    margin-left: -1.5rem;
+    margin-right: -1.5rem;
+  }
+}
+
+.cardapio-items {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.cardapio-item {
+  border-bottom: 1px solid #e0e0e0;
+  padding: 1.5rem 0;
+  transition: all 0.3s ease;
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.item-conteudo {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.25rem;
+  margin-bottom: 1rem;
+}
+
+.item-foto-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  flex-shrink: 0;
+}
+
+.item-foto {
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+
+  &:hover {
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    transform: scale(1.05);
+  }
+
+  &.foto-expandida {
+    width: 200px;
+    height: 200px;
+  }
+
+  @media (max-width: 768px) {
+    width: 80px;
+    height: 80px;
+
+    &.foto-expandida {
+      width: 150px;
+      height: 150px;
+    }
+  }
+}
+
+.item-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.item-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.item-nome {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--cor-primaria);
+  margin: 0;
+  flex: 1;
+  min-width: 0;
+
+  @media (max-width: 768px) {
+    font-size: 1.125rem;
+  }
+}
+
+.item-preco {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: #ffffff;
+  background: var(--cor-secundaria);
+  padding: 0.25rem 0.75rem;
+  border-radius: 6px;
+  white-space: nowrap;
+  flex-shrink: 0;
+
+  @media (max-width: 768px) {
+    font-size: 1rem;
+    padding: 0.2rem 0.6rem;
+  }
+}
+
+.item-descricao {
+  font-size: 0.9375rem;
+  color: var(--cor-texto);
+  margin: 0;
+  line-height: 1.5;
+
+  @media (max-width: 768px) {
+    font-size: 0.875rem;
+  }
+}
+
+.item-detalhes-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: transparent;
+  border: 1px solid var(--cor-primaria);
+  color: var(--cor-primaria);
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  width: 100%;
+  justify-content: center;
+
+  &:hover {
+    background: var(--cor-primaria);
+    color: #ffffff;
+  }
+
+  &:focus {
+    outline: 2px solid var(--cor-secundaria);
+    outline-offset: 2px;
+  }
+
+  @media (max-width: 768px) {
+    font-size: 0.8125rem;
+    padding: 0.4rem 0.8rem;
+  }
+}
+
+.detalhes-texto {
+  font-weight: 600;
+}
+
+.detalhes-icon {
+  font-size: 0.75rem;
+  transition: transform 0.3s ease;
+  transform: rotate(-90deg);
+
+  &.expandido {
+    transform: rotate(0deg);
+  }
+}
+
+.item-detalhes {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease, padding 0.3s ease;
+  padding: 0;
+
+  &.visivel {
+    max-height: 500px;
+    padding: 1rem 0 0 0;
+  }
+}
+
+:host ::ng-deep .accordion {
+  border-color: var(--cor-secundaria);
+  margin: 0;
+}
+
+:host ::ng-deep .accordion-header:hover {
+  background-color: rgba(107, 142, 35, 0.1);
+}
+
+:host ::ng-deep .ingredientes-list li::before {
+  color: var(--cor-secundaria);
+}

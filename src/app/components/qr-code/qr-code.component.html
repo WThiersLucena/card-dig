@@ -1,0 +1,18 @@
+<div class="qr-code-container">
+  <h3 class="qr-code-title">Compartilhe este cardápio</h3>
+  <p class="qr-code-subtitle">Escaneie o QR Code para acessar este cardápio</p>
+  
+  @if (erro) {
+    <div class="qr-code-error">
+      <p>Erro ao gerar QR Code. Por favor, recarregue a página.</p>
+    </div>
+  } @else if (qrCodeDataUrl) {
+    <div class="qr-code-image-wrapper">
+      <img [src]="qrCodeDataUrl" alt="QR Code do cardápio" class="qr-code-image" />
+    </div>
+  } @else {
+    <div class="qr-code-loading">
+      <p>Gerando QR Code...</p>
+    </div>
+  }
+</div>

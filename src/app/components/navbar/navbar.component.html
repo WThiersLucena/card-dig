@@ -1,0 +1,42 @@
+<nav class="navbar">
+  <div class="navbar-container">
+    <a routerLink="/" class="navbar-logo" (click)="fecharMenu()">
+      <span>Cardápio Digital</span>
+    </a>
+    
+    <!-- Menu Hambúrguer (Mobile) -->
+    <button 
+      class="navbar-toggle" 
+      (click)="toggleMenu()"
+      [attr.aria-expanded]="menuAberto"
+      aria-label="Toggle navigation">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <!-- Menu de Navegação -->
+    <ul class="navbar-menu" [class.active]="menuAberto">
+      <li class="navbar-item">
+        <a routerLink="/" class="navbar-link" routerLinkActive="active" (click)="fecharMenu()">
+          Home
+        </a>
+      </li>
+      <li class="navbar-item">
+        <a routerLink="/hamburgeria" class="navbar-link" routerLinkActive="active" (click)="fecharMenu()">
+          Hamburgeria
+        </a>
+      </li>
+      <li class="navbar-item">
+        <a routerLink="/pizzaria" class="navbar-link" routerLinkActive="active" (click)="fecharMenu()">
+          Pizzaria
+        </a>
+      </li>
+      <li class="navbar-item">
+        <a routerLink="/japa" class="navbar-link" routerLinkActive="active" (click)="fecharMenu()">
+          Japa
+        </a>
+      </li>
+    </ul>
+  </div>
+</nav>
